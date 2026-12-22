@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab Pengolahan Citra Digital - NPM 008</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="container">
+  <h1>Lab Pengolahan Citra Digital</h1>
+  <p class="subtitle">Salt-and-Pepper Noise &amp; Median Filter</p>
+
+  <!-- Input & Pilihan Fitur (1 Upload) -->
+  <div class="grid-top">
+    <div class="field">
+      <label for="inputCitra">1. Unggah Citra</label>
+      <input type="file" id="inputCitra" accept="image/*" />
+    </div>
+    <div class="field">
+      <label for="pilihKategori">2. Kategori Operasi</label>
+      <select id="pilihKategori">
+        <option value="warna">Konversi Warna</option>
+        <option value="piksel">Operasi Piksel</option>
+        <option value="histogram">Histogram Citra</option>
+        <option value="geometri">Transformasi Geometri</option>
+        <option value="restorasi">Pemulihan Citra (NPM 008)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="pilihMetode">3. Metode / Fitur</label>
+      <select id="pilihMetode"></select>
+    </div>
+  </div>
+
+  <!-- Parameter Dinamis -->
+  <div class="param-box" id="panelParam">
+    <div class="field" id="wrapParamA">
+      <label id="labelParamA" for="paramA">Parameter A:</label>
+      <input type="number" id="paramA" step="any" />
+    </div>
+    <div class="field" id="wrapParamB">
+      <label id="labelParamB" for="paramB">Parameter B:</label>
+      <input type="number" id="paramB" step="any" />
+    </div>
+    <div class="actions">
+      <button type="button" class="btn-primary" id="btnTerapkan">Terapkan</button>
+      <button type="button" class="btn-secondary" id="btnReset">Reset</button>
+    </div>
+  </div>
+
+  <!-- Area Citra & Histogram -->
+  <div class="canvas-grid">
+    <div class="card">
+      <h3>Citra Asli</h3>
+      <canvas id="canvasAsli" width="400" height="300"></canvas>
+      <canvas id="histAsli" class="hist-canvas" width="256" height="120"></canvas>
+      <small id="labelHistAsli" style="color:var(--muted)">Histogram Grayscale Citra Asli</small>
+    </div>
+    <div class="card">
+      <h3>Citra Hasil (<span id="labelHasil">Asli</span>)</h3>
+      <canvas id="canvasHasil" width="400" height="300"></canvas>
+      <canvas id="histHasil" class="hist-canvas" width="256" height="120"></canvas>
+      <small id="labelHistHasil" style="color:var(--muted)">Histogram Grayscale Citra Hasil</small>
+    </div>
+  </div>
+
+  <!-- Info Rumus / Matriks / Analisis -->
+  <div class="info-box" id="infoStatus">Silakan unggah Citra untuk memulai pengujian.</div>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>
